@@ -1,0 +1,24 @@
+kind: HTTPScaledObject
+apiVersion: http.keda.sh/v1alpha1
+metadata:
+  name: merry-johnson-f6af67bfb4-scaler
+  namespace: apps-dev
+spec:
+  hosts:
+    - cc1fbde45ead-in-south-01.mayson.dev
+  pathPrefixes:
+    - /us-east-1-backstractelb-1b060e-coll-fb1fd73441d94034a374981a2f74461f/ # e.g. /infallible-naveen-... merry-johnson-f6af67bfb4/
+  scaleTargetRef:
+    name: merry-johnson-f6af67bfb4-depl
+    kind: Deployment
+    apiVersion: apps/v1
+    service: merry-johnson-f6af67bfb4-srv # e.g. coll-8a2a...-srv
+    port: 80
+  replicas:
+    min: 0
+    max: 10
+  scaledownPeriod: 604800 #inseconds
+  scalingMetric:
+    requestRate:
+      targetValue: 100
+      window: 1m
